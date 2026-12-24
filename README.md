@@ -1,4 +1,4 @@
-# Salient
+# WarBounty
 
 A real-time conquest game for the browser. Twelve armies fight for the cities of real countries, on eleven maps.
 
