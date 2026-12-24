@@ -6,22 +6,22 @@
 <title>Salient</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/play-B6aKXqgL.js"></script>
+  <script type="module" crossorigin src="./assets/play-dYPNcvgG.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
   <link rel="modulepreload" crossorigin href="./assets/src-DUvLRgga.js">
-  <link rel="modulepreload" crossorigin href="./assets/net-BtSYltXE.js">
-  <link rel="modulepreload" crossorigin href="./assets/music-DzriGo5n.js">
+  <link rel="modulepreload" crossorigin href="./assets/net-B-tRSnhw.js">
+  <link rel="modulepreload" crossorigin href="./assets/music-ClwBfifL.js">
   <link rel="modulepreload" crossorigin href="./assets/src-BKnFzE71.js">
   <link rel="modulepreload" crossorigin href="./assets/ground-BMA7hQ7Y.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
   <link rel="modulepreload" crossorigin href="./assets/players-CzZJZMBj.js">
   <link rel="modulepreload" crossorigin href="./assets/shaders-XWs6jc6i.js">
-  <link rel="modulepreload" crossorigin href="./assets/sim.worker-CDvipHug.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim.worker-Bwi3wvjK.js">
   <link rel="modulepreload" crossorigin href="./assets/map-picture-DvukS1Ym.js">
   <link rel="modulepreload" crossorigin href="./assets/can-draw-Ci0doBNG.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-hTDOleVp.js">
   <link rel="stylesheet" crossorigin href="./assets/music-Bj0qSmx0.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-B3SkTOzm.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-DMPuXSUa.css">
 </head>
 <body>
 <canvas id="field" aria-label="The battlefield"></canvas>
@@ -29,7 +29,7 @@
 <div id="box" hidden></div>
 <div id="alarm" aria-hidden="true"></div>
 
-<button id="menu" type="button">Menu</button>
+<button id="menu" type="button">Menu</button><button id="ties" class="ties" type="button" aria-expanded="false" aria-controls="stands">Players</button>
 <p id="lost" class="panel" role="alert" hidden>Connection lost. Trying again…</p>
 <div id="count" aria-hidden="true"></div>
 <p id="hint" aria-hidden="true" hidden></p>
@@ -45,7 +45,8 @@
   <div class="fact"><b id="troops">0</b><span>troops of 500</span></div>
 </header>
 <section id="ledger" class="panel" aria-label="Where your gold comes from" hidden><table></table></section>
-<section id="players" class="panel" aria-label="Players"><h2><span>Player</span><span>Cities</span><span>Income</span></h2><ol></ol></section>
+<section id="players" class="panel" aria-label="Players"><h2><span>Player</span><span>Cities</span><span>Income</span></h2><ol></ol><button class="ties" type="button" aria-expanded="false" aria-controls="stands">War and peace <kbd>J</kbd></button></section>
+<section id="stands" class="panel" aria-labelledby="standsTitle" hidden><h2><span id="standsTitle">War and peace</span><button class="shut" type="button" aria-label="Close">×</button></h2><table></table><p id="standsText"></p><ul></ul></section>
 <section id="pact" class="panel" aria-label="Treaties" hidden></section>
 <div id="notes"><ol id="offers" aria-label="Offers"></ol><ol id="bombs" aria-label="Nuclear bombs"></ol><p id="news" role="status"></p></div>
 
@@ -96,7 +97,10 @@
     <li>Point at your income to see where it comes from.</li>
   </ul></details>
   <details><summary>Treaties and allies</summary><ul>
+    <li><b>J</b> shows who is at war, at peace or allied with whom. Everybody can see that.</li>
     <li>Click a player at the top right to offer peace, non-aggression or an alliance, to declare war, to exchange cities, or to give gold.</li>
+    <li>You can also <b>ask</b> anybody for gold or for a city. They have <span data-n="answer"></span> seconds to say yes or no. Computer players only help their allies, or somebody they fear, and only now and then.</li>
+    <li>Peace and non-aggression can have a <b>fine</b>: write the amount before you offer it, and the other player has to agree to it. Whoever attacks, declares war or joins an enemy pays it at once. What they do not have comes out of their next paydays, up to half of each. A pact that runs out costs nothing.</li>
     <li>With a treaty your troops pass through each other's land without a fight.</li>
     <li>Up to four players can be <b>allies</b>. A war of one is a war of all. Only one player can win.</li>
     <li><b>Enter</b> opens the chat. <b>Menu</b> and <b>Give up</b> hand your cities to an ally, or to everybody.</li>
