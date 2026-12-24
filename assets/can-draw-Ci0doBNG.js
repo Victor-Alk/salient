@@ -1,0 +1,1 @@
+function e(e){try{let t=document.createElement(`canvas`).getContext(`webgl2`,e);return t?.getExtension(`WEBGL_lose_context`)?.loseContext(),!!t}catch{return!1}}var t=`This browser has 3D graphics switched off, so it cannot show the game. On an iPhone or iPad, Lockdown Mode does this. Another phone or a computer will work.`;export{e as n,t};

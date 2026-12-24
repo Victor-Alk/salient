@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salient</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/play-B6aKXqgL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
+  <link rel="modulepreload" crossorigin href="./assets/src-DUvLRgga.js">
+  <link rel="modulepreload" crossorigin href="./assets/net-BtSYltXE.js">
+  <link rel="modulepreload" crossorigin href="./assets/music-DzriGo5n.js">
+  <link rel="modulepreload" crossorigin href="./assets/src-BKnFzE71.js">
+  <link rel="modulepreload" crossorigin href="./assets/ground-BMA7hQ7Y.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
+  <link rel="modulepreload" crossorigin href="./assets/players-CzZJZMBj.js">
+  <link rel="modulepreload" crossorigin href="./assets/shaders-XWs6jc6i.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim.worker-CDvipHug.js">
+  <link rel="modulepreload" crossorigin href="./assets/map-picture-DvukS1Ym.js">
+  <link rel="modulepreload" crossorigin href="./assets/can-draw-Ci0doBNG.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-hTDOleVp.js">
+  <link rel="stylesheet" crossorigin href="./assets/music-Bj0qSmx0.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-B3SkTOzm.css">
+</head>
+<body>
+<canvas id="field" aria-label="The battlefield"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="box" hidden></div>
+<div id="alarm" aria-hidden="true"></div>
+
+<button id="menu" type="button">Menu</button>
+<p id="lost" class="panel" role="alert" hidden>Connection lost. Trying again…</p>
+<div id="count" aria-hidden="true"></div>
+<p id="hint" aria-hidden="true" hidden></p>
+<div id="talk"><ol id="chat" aria-live="polite"></ol><form id="line" hidden><select id="to" aria-label="Who reads it"></select><input id="words" placeholder="Message" maxlength="200" autocomplete="off" aria-label="Message"><button>Send</button></form><button id="speak" type="button">Chat <kbd>Enter</kbd></button></div>
+<dialog id="leave" class="panel"><section id="options"><h2>Menu</h2><div class="set"><label for="music">Music</label><input id="music" type="range" min="0" max="100"><label for="sounds">Sounds</label><input id="sounds" type="range" min="0" max="100"><label for="voices">Voices</label><input id="voices" type="range" min="0" max="100"><label for="wheel">Scrolling</label><select id="wheel"><option value="auto">Trackpad moves, wheel zooms</option><option value="move">Always moves the map</option><option value="zoom">Always zooms</option></select></div><p id="leaveText"></p><p id="quitText"></p><div><button id="stay" type="button">Keep playing</button><button id="help" type="button">How to play</button><button id="yield" type="button">Give up</button><button id="quit" type="button">Leave</button></div></section>
+<form id="will" hidden><h2>Give up?</h2><p id="willText"></p><fieldset id="heirs" aria-label="Who gets your cities"></fieldset><div><button id="spare" type="button">Keep playing</button><button id="resign" class="no">Give up for good</button></div></form></dialog>
+
+<header id="top" class="panel" aria-label="Your state">
+  <div class="fact gold" title="Every enemy you kill pays a quarter of its price at once"><b id="gold">0</b><span>gold<span id="spoils"></span><span id="spoilsOf" hidden> from fighting</span></span></div>
+  <button id="earn" class="fact" type="button" aria-expanded="false" aria-controls="ledger" aria-label="Your income. Show where it comes from"><b id="income">+0</b><span>per payday</span></button>
+  <div class="fact"><b id="pay">1:00</b><span>next payday</span></div>
+  <div class="fact"><b id="held">0</b><span id="heldOf">cities</span></div>
+  <div class="fact"><b id="troops">0</b><span>troops of 500</span></div>
+</header>
+<section id="ledger" class="panel" aria-label="Where your gold comes from" hidden><table></table></section>
+<section id="players" class="panel" aria-label="Players"><h2><span>Player</span><span>Cities</span><span>Income</span></h2><ol></ol></section>
+<section id="pact" class="panel" aria-label="Treaties" hidden></section>
+<div id="notes"><ol id="offers" aria-label="Offers"></ol><ol id="bombs" aria-label="Nuclear bombs"></ol><p id="news" role="status"></p></div>
+
+<footer id="deck">
+  <div class="panel" id="mapBox"><canvas id="mini" width="384" height="320" aria-label="Map. Click to look somewhere, right-click to send the selected troops."></canvas></div>
+  <section class="panel" id="who" aria-live="off"></section>
+  <section class="panel" id="card" aria-label="Commands"></section>
+</footer>
+<p id="tip" class="panel" hidden></p>
+
+<div id="cover">
+  <div class="panel sheet">
+    <h1 id="coverTitle">Salient</h1>
+    <p id="coverText">Twelve armies fight in real time.</p>
+    <p id="underway" hidden><span></span> <button id="fresh" type="button">New game from zero</button></p>
+    <div id="seats" hidden></div>
+    <div id="places" hidden></div>
+    <button id="play" disabled>Getting the map ready</button>
+    <div class="pair"><button id="learn" type="button">How to play</button><button id="home" type="button">Start again</button></div>
+    <p id="basics"><span><b>Drag</b> to select troops.</span> <span><b>Right-click</b> to send them.</span> <span><b>Click a city</b> to train more.</span></p>
+    <div id="levels" role="group" aria-labelledby="levelsTitle" hidden><span id="levelsTitle">Computer players</span></div>
+    <div id="fog" role="group" aria-labelledby="fogTitle" hidden><span id="fogTitle">Fog of war</span></div>
+    <div id="maps" role="group" aria-label="Map"></div>
+    <p id="mapText"></p>
+    <details id="credits"><summary>Credits for music and maps</summary><p>Fonts and drawing library: <a href="licences.txt">licences</a>.</p><p>Music: “Signal to Noise”, “Goliath” and “Titan” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened.</p><p>Coasts, regions, rivers and names: Natural Earth. Heights: Terrain Tiles, with these sources.</p><ul><li>ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736</li><li>Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017</li><li>Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich</li><li>Canada terrain data contains information licensed under the Open Government Licence – Canada</li><li>Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers</li><li>Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration</li><li>Mexico terrain data source: INEGI, Continental relief, 2016</li><li>New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)</li><li>Norway terrain data © Kartverket</li><li>United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved</li><li>United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey</li></ul></details>
+  </div>
+</div>
+<dialog id="guide" class="panel" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">How to play</h2>
+  <details open><summary>Troops</summary><ul>
+    <li><b>Drag</b> to select, <b>right-click</b> to send. One click selects one unit, a <b>double-click</b> all of its kind.</li>
+    <li><b>Right-click an enemy unit</b>, and your troops follow it until it is destroyed.</li>
+    <li><b>A</b> and a click: go there and fight everybody on the way. <b>D</b>: stay and defend.</li>
+    <li>Everybody recovers 1% of full health every second.</li>
+  </ul></details>
+  <details><summary>Cities</summary><ul>
+    <li><b>Click a city</b> or its name to train troops, choose its type and upgrade it. <b>Shift-click</b> adds more, <b>B</b> selects all.</li>
+    <li>With cities selected, <b>right-click</b> the map to plant a flag. New troops gather there.</li>
+    <li>Every circle has <b>one guard</b>. Kill him and the city is yours, if a soldier of yours is there. <b>Grey cities are empty:</b> the first soldier takes them.</li>
+    <li>Every barracks has a <b>gun tower</b>. Against one guard and his gun you need three riflemen.</li>
+    <li>An <b>army</b> city adds tanks, air defence and missiles, an <b>air force</b> city aircraft, a <b>navy</b> city ships.</li>
+  </ul></details>
+  <details><summary>Gold</summary><ul>
+    <li><b>Payday comes once a minute</b> and brings 4 gold. Ten cities add 1, and every five after that 1 more.</li>
+    <li><b>A whole region pays as much as it has cities</b> and sends free riflemen to the circle in its middle. Allies can hold it together and share.</li>
+    <li>Big countries have several regions. <b>Hold them all, and the country pays a quarter more:</b> 14 cities bring 17 gold.</li>
+    <li><b>Every enemy you kill</b> pays a quarter of its price at once.</li>
+    <li>Point at your income to see where it comes from.</li>
+  </ul></details>
+  <details><summary>Treaties and allies</summary><ul>
+    <li>Click a player at the top right to offer peace, non-aggression or an alliance, to declare war, to exchange cities, or to give gold.</li>
+    <li>With a treaty your troops pass through each other's land without a fight.</li>
+    <li>Up to four players can be <b>allies</b>. A war of one is a war of all. Only one player can win.</li>
+    <li><b>Enter</b> opens the chat. <b>Menu</b> and <b>Give up</b> hand your cities to an ally, or to everybody.</li>
+  </ul></details>
+  <details><summary>Missiles and nuclear bombs</summary><ul>
+    <li><b>V</b> and a click fires a missile from the closest army city. It destroys every enemy on land and sea within <span data-n="blast"></span> tiles. Click a unit, and the missile follows it.</li>
+    <li>For <span data-n="range"></span> gold an army city doubles its range, up to the whole map.</li>
+    <li>Air defence, destroyers and jets shoot missiles down. An <b>anti-missile site</b> stops up to four. So fire several at once.</li>
+    <li><b>K</b> is the <b>nuclear bomb</b>: prepare an air force city for <span data-n="pad"></span> gold, load the bomb for <span data-n="bomb"></span>, then click the target. Everybody within <span data-n="nuke"></span> tiles dies, friend and foe. The shock wave reaches <span data-n="wave"></span> tiles.</li>
+    <li>Fallout stays for <span data-n="ash"></span> seconds, and you get no gold from countries for two paydays.</li>
+  </ul></details>
+  <details><summary>Planes and ships</summary><ul>
+    <li><b>Nobody crosses the sea on foot.</b> Select troops and <b>right-click a transport ship</b> to load them, then <b>right-click on land</b> to put them ashore.</li>
+    <li>A <b>transport plane</b> works in the same way with <span data-n="seats"></span> foot soldiers, who jump by parachute anywhere on land.</li>
+    <li><b>Bombers</b> hit everybody around their target. They cannot defend themselves, so send jets along.</li>
+    <li>Warships sink transport ships and take the gold of enemy harbours. <b>Cruisers</b> shell cities near the coast.</li>
+    <li>Rivers stop troops on the ground. Build bridges, or blow them up.</li>
+  </ul></details>
+  <details><summary>Fog of war and satellites</summary><ul>
+    <li>Switch the fog on before the match. Then you see only what your troops, your cities and your allies see.</li>
+    <li>In the fog, cities look the way your side saw them last. Enemy troops there are invisible.</li>
+    <li><b>O</b> and a click on the map or the small map launches a <b>satellite</b> for <span data-n="sat"></span> gold. It shows everything within <span data-n="satEyes"></span> tiles for <span data-n="satTime"></span> seconds.</li>
+    <li>Missiles only follow units that you can see. Nuclear bombs are visible to everybody.</li>
+  </ul></details>
+  <details><summary>The map</summary><ul>
+    <li>Move with <b>two fingers</b>, or <b>tap and then drag</b>. Pinch or turn the mouse wheel to zoom.</li>
+    <li><b>Click a warning</b> or press <b>Space</b>, and the map goes there. <b>M</b> turns the sound off.</li>
+  </ul></details>
+  <button id="learnt" type="button">Close</button>
+</dialog>
+<div id="report" hidden></div>
+</body>
+</html>
