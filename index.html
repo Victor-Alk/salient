@@ -2,7 +2,13 @@
 <html lang="en" data-alone>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1F45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WarBlitz">
+<link rel="manifest" href="./app.webmanifest">
 <title>WarBlitz</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="WarBlitz">
@@ -11,27 +17,28 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="./assets/icon-DH2LBxlY.svg">
 <link rel="apple-touch-icon" href="./assets/icon-180-DIhXObo2.png">
-  <script type="module" crossorigin src="./assets/play-BvV3OfCf.js"></script>
+  <script type="module" crossorigin src="./assets/play-DMMgwbQY.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
   <link rel="modulepreload" crossorigin href="./assets/src-DstFBFHk.js">
   <link rel="modulepreload" crossorigin href="./assets/net-DHPwep06.js">
   <link rel="modulepreload" crossorigin href="./assets/players-D1fiTYml.js">
   <link rel="modulepreload" crossorigin href="./assets/chats-CQqOGC1R.js">
+  <link rel="modulepreload" crossorigin href="./assets/map-picture-b2wgxrOm.js">
   <link rel="modulepreload" crossorigin href="./assets/src-CUs7hE_9.js">
   <link rel="modulepreload" crossorigin href="./assets/ground-Bni6SRKa.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
   <link rel="modulepreload" crossorigin href="./assets/shaders-BqjNvjWL.js">
   <link rel="modulepreload" crossorigin href="./assets/sim.worker-pfdfYKeB.js">
-  <link rel="modulepreload" crossorigin href="./assets/map-picture-CE5U587J.js">
   <link rel="modulepreload" crossorigin href="./assets/can-draw-Ci0doBNG.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-DrJZzpfO.js">
   <link rel="stylesheet" crossorigin href="./assets/chats-D2NTiqiX.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-DNyHA8_A.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CLYOdySF.css">
 </head>
 <body>
 <canvas id="field" aria-label="The battlefield"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <div id="box" hidden></div>
+<button id="letGo" type="button" aria-label="Let go of the selection" hidden>×</button>
 <div id="alarm" aria-hidden="true"></div>
 
 <button id="menu" type="button">Menu</button><button id="ties" class="ties" type="button" aria-expanded="false" aria-controls="stands">Players</button>
@@ -73,7 +80,7 @@
     <div id="places" hidden></div>
     <button id="play" disabled>Getting the map ready</button>
     <div class="pair"><button id="learn" type="button">How to play</button><button id="home" type="button">Start again</button></div>
-    <p id="basics"><span><b>Drag</b> to select troops.</span> <span><b>Right-click</b> to send them.</span> <span><b>Click a city</b> to train more.</span></p>
+    <p id="basics"><span class="mouse"><b>Drag</b> to select troops.</span> <span class="mouse"><b>Right-click</b> to send them.</span> <span class="mouse"><b>Click a city</b> to train more.</span><span class="touch"><b>Tap</b> your troops, then tap where they should go.</span> <span class="touch"><b>Hold, then drag</b> to select many.</span> <span class="touch"><b>Tap a city</b> to train more.</span></p>
     <div id="levels" role="group" aria-labelledby="levelsTitle" hidden><span id="levelsTitle">Computer players</span></div>
     <div id="tempo" role="group" aria-labelledby="tempoTitle" hidden><span id="tempoTitle">Payday every</span></div>
     <div id="fog" role="group" aria-labelledby="fogTitle" hidden><span id="fogTitle">Fog of war</span></div>
@@ -91,14 +98,19 @@
     <li>After <b>one hour</b> the match ends, and whoever holds most cities wins.</li>
   </ul></details>
   <details open><summary>Troops</summary><ul>
-    <li><b>Drag</b> to select, <b>right-click</b> to send. One click selects one unit, a <b>double-click</b> all of its kind.</li>
-    <li><b>Right-click an enemy unit</b>, and your troops follow it until it is destroyed.</li>
+    <li class="mouse"><b>Drag</b> to select, <b>right-click</b> to send. One click selects one unit, a <b>double-click</b> all of its kind.</li>
+    <li class="touch"><b>Tap</b> a unit to select it, <b>double-tap</b> for all of its kind. <b>Hold, then drag</b> to draw a box around many.</li>
+    <li class="touch"><b>Tap the ground</b> to send them there. <b>×</b> lets go of the selection. <b>Hold a button</b> to read what it does.</li>
+    <li class="mouse"><b>Right-click an enemy unit</b>, and your troops follow it until it is destroyed.</li>
+    <li class="touch"><b>Tap an enemy unit</b>, and your troops follow it until it is destroyed.</li>
     <li><b>A</b> and a click: go there and fight everybody on the way. <b>D</b>: stay and defend.</li>
     <li>Everybody recovers 1% of full health every second.</li>
   </ul></details>
   <details><summary>Cities</summary><ul>
-    <li><b>Click a city</b> or its name to train troops, choose its type and upgrade it. <b>Shift-click</b> adds more, <b>B</b> selects all.</li>
-    <li>With cities selected, <b>right-click</b> the map to plant a flag. New troops gather there.</li>
+    <li class="mouse"><b>Click a city</b> or its name to train troops, choose its type and upgrade it. <b>Shift-click</b> adds more, <b>B</b> selects all.</li>
+    <li class="touch"><b>Tap a city</b> or its name to train troops, choose its type and upgrade it. A box around several cities selects them all.</li>
+    <li class="mouse">With cities selected, <b>right-click</b> the map to plant a flag. New troops gather there.</li>
+    <li class="touch">With cities selected, <b>hold</b> your finger on the map to plant a flag. New troops gather there.</li>
     <li>Every circle has <b>one guard</b>. Kill him and the city is yours, if a soldier of yours is there. <b>Grey cities are empty:</b> the first soldier takes them.</li>
     <li>Every barracks has a <b>gun tower</b>. Against one guard and his gun you need three riflemen.</li>
     <li>Every city trains infantry and tanks. An <b>army</b> city adds air defence, missile batteries and cruise missiles, an <b>air force</b> city aircraft, a <b>navy</b> city ships and submarines.</li>
@@ -140,8 +152,10 @@
     <li>Missiles only follow units that you can see. Nuclear bombs are visible to everybody.</li>
   </ul></details>
   <details><summary>The map</summary><ul>
-    <li>Move with the <b>arrow keys</b>, by pushing the mouse against the <b>edge of the screen</b>, or by dragging with the <b>middle mouse button</b>. On a trackpad: <b>two fingers</b>, or <b>tap and then drag</b>. The mouse wheel or a pinch zooms.</li>
-    <li><b>Click a warning</b> or press <b>Space</b>, and the map goes there. <b>M</b> turns the sound off.</li>
+    <li class="mouse">Move with the <b>arrow keys</b>, by pushing the mouse against the <b>edge of the screen</b>, or by dragging with the <b>middle mouse button</b>. On a trackpad: <b>two fingers</b>, or <b>tap and then drag</b>. The mouse wheel or a pinch zooms.</li>
+    <li class="mouse"><b>Click a warning</b> or press <b>Space</b>, and the map goes there. <b>M</b> turns the sound off.</li>
+    <li class="touch"><b>One finger</b> moves the map, <b>two fingers</b> zoom it. The small map jumps anywhere.</li>
+    <li class="touch"><b>Tap a warning</b>, and the map goes there. The sound is switched off in the <b>Menu</b>.</li>
   </ul></details>
   <button id="learnt" type="button">Close</button>
 </dialog>
