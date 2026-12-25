@@ -17,22 +17,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="./assets/icon-DH2LBxlY.svg">
 <link rel="apple-touch-icon" href="./assets/icon-180-DIhXObo2.png">
-  <script type="module" crossorigin src="./assets/play-DSHxSpHB.js"></script>
+  <script type="module" crossorigin src="./assets/play-1sMWpDbH.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
-  <link rel="modulepreload" crossorigin href="./assets/src-DstFBFHk.js">
-  <link rel="modulepreload" crossorigin href="./assets/net-DHPwep06.js">
+  <link rel="modulepreload" crossorigin href="./assets/src-DnYwow-x.js">
+  <link rel="modulepreload" crossorigin href="./assets/net-eizInf5o.js">
   <link rel="modulepreload" crossorigin href="./assets/players-D1fiTYml.js">
-  <link rel="modulepreload" crossorigin href="./assets/chats-CQqOGC1R.js">
-  <link rel="modulepreload" crossorigin href="./assets/map-picture-b2wgxrOm.js">
+  <link rel="modulepreload" crossorigin href="./assets/chats-BDdnCbnq.js">
+  <link rel="modulepreload" crossorigin href="./assets/map-picture-DGq3IFdO.js">
   <link rel="modulepreload" crossorigin href="./assets/src-CUs7hE_9.js">
-  <link rel="modulepreload" crossorigin href="./assets/ground-Bni6SRKa.js">
+  <link rel="modulepreload" crossorigin href="./assets/ground-BpZ6s2Zt.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-R788qrqa.js">
   <link rel="modulepreload" crossorigin href="./assets/shaders-BqjNvjWL.js">
-  <link rel="modulepreload" crossorigin href="./assets/sim.worker-pfdfYKeB.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim.worker-D5piqkdX.js">
   <link rel="modulepreload" crossorigin href="./assets/can-draw-Ci0doBNG.js">
   <link rel="modulepreload" crossorigin href="./assets/three.module-DrJZzpfO.js">
   <link rel="stylesheet" crossorigin href="./assets/chats-D2NTiqiX.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-CI3yyEBw.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BaPETn6g.css">
 </head>
 <body>
 <canvas id="field" aria-label="The battlefield"></canvas>
@@ -109,12 +109,13 @@
     <li class="touch"><b>Tap the ground</b> to send them there. <b>×</b> lets go of the selection. <b>Hold a button</b> to read what it does.</li>
     <li class="mouse"><b>Right-click an enemy unit</b>, and your troops follow it until it is destroyed.</li>
     <li class="touch"><b>Tap an enemy unit</b>, and your troops follow it until it is destroyed.</li>
-    <li><b>A</b> and a click: go there and fight everybody on the way. <b>D</b>: stay and defend.</li>
+    <li><b>A</b> and a click: go there and fight everybody on the way. <b>M</b> and a click: go there without attacking anybody. <b>D</b>: stay and defend.</li>
     <li>Everybody recovers 1% of full health every second.</li>
   </ul></details>
   <details><summary>Cities</summary><ul>
     <li class="mouse"><b>Click a city</b> or its name to train troops, choose its type and upgrade it. <b>Shift-click</b> adds more, <b>B</b> selects all.</li>
     <li class="touch"><b>Tap a city</b> or its name to train troops, choose its type and upgrade it. A box around several cities selects them all.</li>
+    <li>The <b>red stop sign</b> beside the bar stops what a city is training or building, and you get all the gold back. <span class="mouse"><b>Esc</b> does the same for one selected city.</span></li>
     <li class="mouse">With cities selected, <b>right-click</b> the map to plant a flag. New troops gather there.</li>
     <li class="touch">With cities selected, <b>hold</b> your finger on the map to plant a flag. New troops gather there.</li>
     <li>Every circle has <b>one guard</b>. Kill him and the city is yours, if a soldier of yours is there. <b>Grey cities are empty:</b> the first soldier takes them.</li>
@@ -124,6 +125,8 @@
   <details><summary>Gold</summary><ul>
     <li><b>Payday comes once a minute</b>, or every 45 or 75 seconds if you choose that. It brings 4 gold. Ten cities add 1, and every five after that 1 more.</li>
     <li><b>A whole region pays as much as it has cities</b> and sends free riflemen to the circle in its middle. Allies can hold it together and share.</li>
+    <li><b>Click that circle</b> to select it like a city, then plant a flag: its free riflemen go there from now on. Shift-click adds more circles, a double click takes all on the screen, <b>Shift + B</b> takes every one you have.</li>
+    <li>Take the <b>last city</b> of a player, and you get <span data-n="prize"></span> gold when they are out. That happens after two paydays without a city.</li>
     <li>Big countries have several regions. <b>Hold them all, and the country pays a quarter more:</b> 14 cities bring 17 gold.</li>
     <li><b>Every enemy you kill</b> pays a quarter of its price at once.</li>
     <li>Point at your income to see where it comes from.</li>
@@ -132,21 +135,25 @@
     <li><b>J</b> shows who is at war, at peace or allied with whom. Everybody can see that.</li>
     <li>Click a player at the top right to offer peace, non-aggression or an alliance, to declare war, to exchange cities, or to give gold.</li>
     <li>You can also <b>ask</b> anybody for gold or for a city. They have <span data-n="answer"></span> seconds to say yes or no. Computer players only help their allies, or somebody they fear, and only now and then.</li>
-    <li>Peace and non-aggression can have a <b>fine</b>: write the amount before you offer it, and the other player has to agree to it. Whoever attacks, declares war or joins an enemy pays it at once. What they do not have comes out of their next paydays, up to half of each. A pact that runs out costs nothing.</li>
+    <li>Every treaty can have a <b>fine</b>: write the amount before you offer it, and the other player has to agree to it. Whoever attacks, declares war, joins an enemy or leaves the alliance pays it at once. What they do not have comes out of their next paydays, up to half of each. A pact that runs out costs nothing.</li>
+    <li>With a fine, <b>computer players</b> sign more easily. They agree to about <span data-n="days"></span> of their paydays; when you ask for more, they answer with their own amount.</li>
     <li>With a treaty your troops pass through each other's land without a fight.</li>
-    <li>Up to four players can be <b>allies</b>. A war of one is a war of all. Only one player can win.</li>
+    <li>Up to four players can be <b>allies</b>. A war of one is a war of all. An alliance lasts <b>at least <span data-n="stay"></span> minutes</b>: until then nobody can leave it, declare war on an ally or attack one. When somebody joins, the time starts again for all. Only one player can win.</li>
     <li><b>Enter</b> opens the chat. <b>Menu</b> and <b>Give up</b> hand your cities to an ally, or to everybody.</li>
   </ul></details>
   <details><summary>Missiles and nuclear bombs</summary><ul>
     <li><b>V</b> and a click fires a missile from the closest army city. It destroys every enemy on land and sea within <span data-n="blast"></span> tiles. Click a unit, and the missile follows it.</li>
     <li>For <span data-n="range"></span> gold an army city doubles its range, up to the whole map.</li>
     <li>Air defence, destroyers and jets shoot missiles down. An <b>anti-missile site</b> stops up to four. So fire several at once.</li>
-    <li>Only an <b>air force city</b> has the <b>nuclear bomb</b> (<b>K</b>): prepare the city for <span data-n="pad"></span> gold, load the bomb for <span data-n="bomb"></span>, then click the target. Everybody within <span data-n="nuke"></span> tiles dies, friend and foe. The shock wave reaches <span data-n="wave"></span> tiles.</li>
+    <li>Only an <b>air force city</b> has the <b>nuclear bomb</b> (<b>K</b>): prepare the city for <span data-n="pad"></span> gold, load the bomb for <span data-n="bomb"></span>, then click the target. You have one such city at a time. Prepare another one, and the first is an ordinary air force city again. Every bomb dropped by anybody makes the next one <span data-n="more"></span> gold dearer for everybody. Everybody within <span data-n="nuke"></span> tiles dies, friend and foe. The shock wave reaches <span data-n="wave"></span> tiles.</li>
     <li>Fallout stays for <span data-n="ash"></span> seconds, and you get no gold from countries for two paydays.</li>
   </ul></details>
   <details><summary>Planes and ships</summary><ul>
-    <li><b>Nobody crosses the sea on foot.</b> Select troops and <b>right-click a transport ship</b> to load them, then <b>right-click on land</b> to put them ashore.</li>
-    <li>A <b>transport plane</b> works in the same way with <span data-n="seats"></span> foot soldiers, who jump by parachute anywhere on land.</li>
+    <li><b>Nobody crosses the sea on foot.</b> Select troops and <b>right-click a transport ship</b>: they go aboard. <b>A</b> or <b>M</b> and a click on the ship do the same.</li>
+    <li><b>Right-click</b> to sail anywhere: everybody stays aboard. <b>U</b> puts them ashore, and into an empty ship <b>U</b> loads the closest troops.</li>
+    <li>With <b>A</b> and a click on land, a full ship goes there and lands them by itself.</li>
+    <li>A <b>transport plane</b> works in the same way with <span data-n="seats"></span> foot soldiers, who get off or jump by parachute anywhere on land.</li>
+    <li>Set the flag of a city (<b>Z</b>) on a transport, and its <b>new troops go aboard</b> while it is close and has room. The others wait in the city.</li>
     <li><b>Bombers</b> hit everybody around their target. They cannot defend themselves, so send jets along.</li>
     <li>Warships sink transport ships and take the gold of enemy harbours. <b>Cruisers</b> shell cities near the coast.</li>
     <li>Rivers stop troops on the ground. Build bridges, or blow them up.</li>
@@ -159,7 +166,7 @@
   </ul></details>
   <details><summary>The map</summary><ul>
     <li class="mouse">Move with the <b>arrow keys</b>, by pushing the mouse against the <b>edge of the screen</b>, or by dragging with the <b>middle mouse button</b>. On a trackpad: <b>two fingers</b>, or <b>tap and then drag</b>. The mouse wheel or a pinch zooms.</li>
-    <li class="mouse"><b>Click a warning</b> or press <b>Space</b>, and the map goes there. <b>M</b> turns the sound off.</li>
+    <li class="mouse"><b>Click a warning</b> or press <b>Space</b>, and the map goes there. <b>Shift + M</b> turns the sound off.</li>
     <li class="touch"><b>One finger</b> moves the map, <b>two fingers</b> zoom it. The small map jumps anywhere.</li>
     <li class="touch"><b>Tap a warning</b>, and the map goes there. The sound is switched off in the <b>Menu</b>.</li>
   </ul></details>
